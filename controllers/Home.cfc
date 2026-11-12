@@ -34,7 +34,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     KPI cards, metrics, and activity feeds.
                   </p>
-                  <a href="/dashboard" class="btn btn-primary">
+                  <a href="index.cfm/dashboard" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -48,7 +48,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     Search, filtering, sorting, and pagination.
                   </p>
-                  <a href="/datagrid" class="btn btn-primary">
+                  <a href="index.cfm/datagrid" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -62,7 +62,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     Detail pages with tabs, badges, and actions.
                   </p>
-                  <a href="/detail" class="btn btn-primary">
+                  <a href="index.cfm/detail" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -76,7 +76,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     Modern forms with validation and rich controls.
                   </p>
-                  <a href="/forms" class="btn btn-primary">
+                  <a href="index.cfm/forms" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -90,7 +90,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     Multi-step workflows with progress tracking and guided user input.
                   </p>
-                  <a href="/wizard" class="btn btn-primary">
+                  <a href="index.cfm/wizard" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -104,7 +104,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     Drag-and-drop task management using workflow columns and status lanes.
                   </p>
-                  <a href="/kaban" class="btn btn-primary">
+                  <a href="index.cfm/kaban" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -118,7 +118,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     User management, role assignments, permissions, and system settings.
                   </p>
-                  <a href="/admin" class="btn btn-primary">
+                  <a href="index.cfm/admin" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
@@ -132,7 +132,7 @@ component {
                   <p class="card-text small text-body-secondary">
                     Empty states, loading indicators, notifications, validation, and errors.
                   </p>
-                  <a href="/states" class="btn btn-primary">
+                  <a href="index.cfm/states" class="btn btn-primary">
                     View Pattern
                   </a>
                 </div>
