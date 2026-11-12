@@ -1,0 +1,13 @@
+{
+    "app":{
+        "cfengine":"lucee@7"
+    },
+    "jvm":{
+        "javaVersion":"openjdk21"
+    },
+    "web":{
+        "http":{
+            "port":"8080"
+        }
+    }
+}

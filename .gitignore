@@ -1,0 +1,16 @@
+# Environment secrets
+.env
+
+# Generated files
+.commandbox/
+.server/
+WEB-INF/
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+
+# Downloaded by CommandBox (rebuild with: box install)
+/testbox/
