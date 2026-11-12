@@ -15,7 +15,7 @@ component {
               </p>
             </div>
 
-            <a href="index.cfm/" class="btn btn-outline-secondary">
+            <a href="/index.cfm" class="btn btn-outline-secondary">
               Back to Showcase
             </a>
           </div>
