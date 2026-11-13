@@ -92,6 +92,56 @@ component
     return vendors;
   }
 
+  // Returns a copy of one application, or an empty struct when the id is unknown.
+  function findById(required numeric id)
+  {
+    for (var item in variables.applications)
+    {
+      if (item.id == arguments.id)
+      {
+        return duplicate(item);
+      }
+    }
+
+    return {};
+  }
+
+  function findByVendor(required string vendor, numeric excludeId = 0)
+  {
+    var wanted = arguments.vendor;
+    var excluded = arguments.excludeId;
+
+    return arrayFilter(variables.applications, function (item)
+    {
+      return item.vendor == wanted && item.id != excluded;
+    });
+  }
+
+  // The records before and after the given one in id order; either is empty at the ends.
+  function getNeighbors(required numeric id)
+  {
+    var neighbors = { previous = {}, next = {} };
+    var count = arrayLen(variables.applications);
+
+    for (var i = 1; i <= count; i++)
+    {
+      if (variables.applications[i].id == arguments.id)
+      {
+        if (i > 1)
+        {
+          neighbors.previous = variables.applications[i - 1];
+        }
+
+        if (i < count)
+        {
+          neighbors.next = variables.applications[i + 1];
+        }
+      }
+    }
+
+    return neighbors;
+  }
+
   // Every value arrives from the query string, so anything unexpected falls back to a default.
   private struct function normalizeCriteria(
     string q,

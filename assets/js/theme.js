@@ -1,51 +1,69 @@
 (function () {
-  const STORAGE_KEY = "forge-theme";
-  const DEFAULT_THEME = "dark";
-  const THEMES = ["dark", "light"];
   const root = document.documentElement;
 
-  const readTheme = () => {
+  // Light/dark mode and the color palette are two independent settings on <html>.
+  const SETTINGS = {
+    theme: { key: "forge-theme", attribute: "data-bs-theme", values: ["dark", "light"], fallback: "dark" },
+    palette: { key: "forge-palette", attribute: "data-forge-palette", values: ["forge", "umb"], fallback: "forge" }
+  };
+
+  const read = (setting) => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return THEMES.includes(saved) ? saved : DEFAULT_THEME;
+      const saved = localStorage.getItem(setting.key);
+      return setting.values.includes(saved) ? saved : setting.fallback;
     } catch (error) {
-      return DEFAULT_THEME;
+      return setting.fallback;
     }
   };
 
-  const saveTheme = (theme) => {
+  const save = (setting, value) => {
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.setItem(setting.key, value);
     } catch (error) {
-      // Storage can be blocked (private mode); the toggle still works for this page view.
+      // Storage can be blocked (private mode); the switch still works for this page view.
     }
   };
 
-  // The toggle is a "Dark mode" switch, so assistive tech hears its on/off state.
-  const syncToggles = (theme) => {
+  // The theme toggle is a "Dark mode" switch, and each palette button reports whether it is chosen.
+  const syncControls = () => {
+    const theme = root.getAttribute(SETTINGS.theme.attribute);
+    const palette = root.getAttribute(SETTINGS.palette.attribute);
+
     document.querySelectorAll("[data-theme-toggle]").forEach((toggle) => {
       toggle.setAttribute("aria-pressed", String(theme === "dark"));
     });
+
+    document.querySelectorAll("[data-palette-option]").forEach((option) => {
+      option.setAttribute("aria-pressed", String(option.dataset.paletteOption === palette));
+    });
   };
 
-  const applyTheme = (theme) => {
-    root.setAttribute("data-bs-theme", theme);
-    syncToggles(theme);
+  const apply = (setting, value) => {
+    root.setAttribute(setting.attribute, value);
+    save(setting, value);
+    syncControls();
+
+    // Charts listen for this to rebuild with the new colors.
+    document.dispatchEvent(new CustomEvent("forge:themechange", {
+      detail: {
+        theme: root.getAttribute(SETTINGS.theme.attribute),
+        palette: root.getAttribute(SETTINGS.palette.attribute)
+      }
+    }));
   };
 
-  // Runs in <head> so the saved theme is applied before first paint.
-  root.setAttribute("data-bs-theme", readTheme());
-  document.addEventListener("DOMContentLoaded", () => syncToggles(root.getAttribute("data-bs-theme")));
+  // Runs in <head> so the saved choices are applied before first paint.
+  root.setAttribute(SETTINGS.theme.attribute, read(SETTINGS.theme));
+  root.setAttribute(SETTINGS.palette.attribute, read(SETTINGS.palette));
+  document.addEventListener("DOMContentLoaded", syncControls);
 
   document.addEventListener("click", (event) => {
-    if (!event.target.closest("[data-theme-toggle]")) {
-      return;
+    const paletteOption = event.target.closest("[data-palette-option]");
+
+    if (paletteOption && SETTINGS.palette.values.includes(paletteOption.dataset.paletteOption)) {
+      apply(SETTINGS.palette, paletteOption.dataset.paletteOption);
+    } else if (event.target.closest("[data-theme-toggle]")) {
+      apply(SETTINGS.theme, root.getAttribute(SETTINGS.theme.attribute) === "dark" ? "light" : "dark");
     }
-
-    const theme = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
-
-    applyTheme(theme);
-    saveTheme(theme);
-    document.dispatchEvent(new CustomEvent("forge:themechange", { detail: { theme: theme } }));
   });
 })();

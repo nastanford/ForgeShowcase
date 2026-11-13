@@ -10,6 +10,9 @@
 :root {
   --forge-brand: #4f46e5;
   --forge-brand-rgb: 79, 70, 229;
+  --forge-brand-hover: #4338ca;
+  --forge-brand-active: #3730a3;
+  --forge-glow-rgb: 34, 211, 238;
 
   --bs-primary: var(--forge-brand);
   --bs-primary-rgb: var(--forge-brand-rgb);
@@ -67,10 +70,57 @@
   --bs-border-color-translucent: rgba(15, 23, 42, 0.10);
 }
 
+/*
+ * UMB palette (University of Maryland, Baltimore brand colors), switched on with
+ * data-forge-palette="umb" on <html>. White on UMB Red is 5.9:1. Gold only appears on dark
+ * backgrounds or as decoration, because gold text on white fails contrast.
+ */
+[data-forge-palette="umb"] {
+  --forge-brand: #c8102e;
+  --forge-brand-rgb: 200, 16, 46;
+  --forge-brand-hover: #a50d26;
+  --forge-brand-active: #8a0b20;
+  --forge-glow-rgb: 255, 205, 0;
+}
+
+[data-forge-palette="umb"][data-bs-theme="dark"] {
+  --forge-accent: #ffcd00;
+  --forge-title-mid: #ff8a99;
+
+  --bs-primary-text-emphasis: #ff8a99;
+  --bs-link-color: #ff8a99;
+  --bs-link-color-rgb: 255, 138, 153;
+  --bs-link-hover-color: #ffb3bd;
+  --bs-link-hover-color-rgb: 255, 179, 189;
+
+  /* Warm near-blacks built from UMB Black (#2c2a29). */
+  --bs-body-bg: #121110;
+  --bs-body-bg-rgb: 18, 17, 16;
+  --bs-tertiary-bg: #1c1b1a;
+  --bs-tertiary-bg-rgb: 28, 27, 26;
+  --bs-border-color: #36322f;
+}
+
+[data-forge-palette="umb"][data-bs-theme="light"] {
+  --forge-accent: #007698;
+  --forge-title-start: #2c2a29;
+  --forge-title-mid: #c8102e;
+
+  --bs-primary-text-emphasis: #a50d26;
+  --bs-link-color: #a50d26;
+  --bs-link-color-rgb: 165, 13, 38;
+  --bs-link-hover-color: #8a0b20;
+  --bs-link-hover-color-rgb: 138, 11, 32;
+
+  --bs-body-bg: #f5f4f3;
+  --bs-body-bg-rgb: 245, 244, 243;
+  --bs-border-color: #e2dfdc;
+}
+
 body {
   background-image:
     radial-gradient(60rem 30rem at 15% -10%, rgba(var(--forge-brand-rgb), var(--forge-glow)), transparent 70%),
-    radial-gradient(50rem 30rem at 100% 0%, rgba(34, 211, 238, calc(var(--forge-glow) / 2)), transparent 70%);
+    radial-gradient(50rem 30rem at 100% 0%, rgba(var(--forge-glow-rgb), calc(var(--forge-glow) / 2)), transparent 70%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
@@ -78,13 +128,47 @@ body {
 .btn-primary {
   --bs-btn-bg: var(--forge-brand);
   --bs-btn-border-color: var(--forge-brand);
-  --bs-btn-hover-bg: #4338ca;
-  --bs-btn-hover-border-color: #4338ca;
-  --bs-btn-active-bg: #3730a3;
-  --bs-btn-active-border-color: #3730a3;
+  --bs-btn-hover-bg: var(--forge-brand-hover);
+  --bs-btn-hover-border-color: var(--forge-brand-hover);
+  --bs-btn-active-bg: var(--forge-brand-active);
+  --bs-btn-active-border-color: var(--forge-brand-active);
   --bs-btn-disabled-bg: var(--forge-brand);
   --bs-btn-disabled-border-color: var(--forge-brand);
   --bs-btn-focus-shadow-rgb: var(--forge-brand-rgb);
+}
+
+/* Palette switch in the navbar: the pressed option is filled with the brand color. */
+.forge-palette .btn[aria-pressed="true"] {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--forge-brand);
+  --bs-btn-border-color: var(--forge-brand);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--forge-brand-hover);
+  --bs-btn-hover-border-color: var(--forge-brand-hover);
+}
+
+.forge-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  vertical-align: -0.05em;
+}
+
+.forge-swatch-forge {
+  background: linear-gradient(135deg, #4f46e5 50%, #22d3ee 50%);
+}
+
+.forge-swatch-umb {
+  background: linear-gradient(135deg, #c8102e 50%, #ffcd00 50%);
+}
+
+/* Pagination compiles Bootstrap's default blue in, so map the active page to the brand. */
+.pagination {
+  --bs-pagination-active-bg: var(--forge-brand);
+  --bs-pagination-active-border-color: var(--forge-brand);
 }
 
 /* Bootstrap's default secondary gray falls below 4.5:1 on these backgrounds. */

@@ -2,12 +2,26 @@
   taskRepository = new models.TaskRepository(datasource = "forgetask");
   dashboardService = new models.DashboardService();
   inventoryService = new models.InventoryService();
+  recordDetailService = new models.RecordDetailService(inventoryService = inventoryService);
+  formValidator = new models.FormValidator();
+  flashService = new models.FlashService();
+  softwareRequestService = new models.SoftwareRequestService();
+  onboardingService = new models.OnboardingService();
+  kanbanService = new models.KanbanService();
+  adminService = new models.AdminService();
   frontController = new forgecf.FrontController(
     controllerPath = "controllers",
     services = {
       taskRepository = taskRepository,
       dashboardService = dashboardService,
-      inventoryService = inventoryService
+      inventoryService = inventoryService,
+      recordDetailService = recordDetailService,
+      formValidator = formValidator,
+      flashService = flashService,
+      softwareRequestService = softwareRequestService,
+      onboardingService = onboardingService,
+      kanbanService = kanbanService,
+      adminService = adminService
     }
   );
   

@@ -1,6 +1,11 @@
 component {
   this.name = "ForgeShowcase";
 
+  // Sessions back the CSRF tokens and the post-redirect-get flash messages.
+  this.sessionManagement = true;
+  this.sessionTimeout = createTimeSpan(0, 0, 30, 0);
+  this.sessionCookie = { httpOnly: true, sameSite: "Lax" };
+
   env = server.system.environment;
 
   // Lucee reads connectionString and Adobe ColdFusion reads url, so both are set.

@@ -131,7 +131,7 @@
                   <div class="d-flex align-items-center gap-3">
                     <span aria-hidden="true" class="forge-icon forge-icon-sm rounded-3 fw-bold bg-#tone#-subtle text-#tone#-emphasis">#encodeForHTML(left(row.name, 1))#</span>
                     <div>
-                      <div class="fw-semibold">#encodeForHTML(row.name)#</div>
+                      <a class="fw-semibold" href="/index.cfm/detail/#row.id#">#encodeForHTML(row.name)#</a>
                       <small class="text-body-secondary">#encodeForHTML(row.vendor)#</small>
                     </div>
                   </div>
