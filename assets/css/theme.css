@@ -1,0 +1,100 @@
+/*
+ * ForgeUI theme: Bootstrap 5.3 colors are CSS variables, so a brand palette
+ * only needs to override them. Change --forge-brand / --forge-brand-rgb to re-brand.
+ * Buttons read component-level variables, so .btn-primary is mapped explicitly.
+ * Dark is the default; theme.js switches data-bs-theme on <html>.
+ *
+ * Accessibility (WCAG 2.1 AA): white text on --forge-brand is 6.3:1. If you re-brand,
+ * keep that pairing at 4.5:1 or higher and form control borders at 3:1 or higher.
+ */
+:root {
+  --forge-brand: #4f46e5;
+  --forge-brand-rgb: 79, 70, 229;
+
+  --bs-primary: var(--forge-brand);
+  --bs-primary-rgb: var(--forge-brand-rgb);
+}
+
+[data-bs-theme="dark"] {
+  --forge-accent: #22d3ee;
+  --forge-title-start: #ffffff;
+  --forge-title-mid: #a5b4fc;
+  --forge-glow: 0.22;
+  --forge-shadow: rgba(0, 0, 0, 0.45);
+  --forge-input-border: #7a8296;
+  --forge-outline-text: #adb5bd;
+
+  --bs-primary-text-emphasis: #a5b4fc;
+  --bs-primary-bg-subtle: rgba(var(--forge-brand-rgb), 0.18);
+  --bs-primary-border-subtle: rgba(var(--forge-brand-rgb), 0.45);
+
+  --bs-link-color: #a5b4fc;
+  --bs-link-color-rgb: 165, 180, 252;
+  --bs-link-hover-color: #c7d2fe;
+  --bs-link-hover-color-rgb: 199, 210, 254;
+
+  --bs-body-bg: #0b0d14;
+  --bs-body-bg-rgb: 11, 13, 20;
+  --bs-tertiary-bg: #141826;
+  --bs-tertiary-bg-rgb: 20, 24, 38;
+  --bs-border-color: #262c3f;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.08);
+}
+
+[data-bs-theme="light"] {
+  --forge-accent: #0891b2;
+  --forge-title-start: #1e1b4b;
+  --forge-title-mid: #4f46e5;
+  --forge-glow: 0.10;
+  --forge-shadow: rgba(15, 23, 42, 0.12);
+  --forge-input-border: #6c757d;
+  --forge-outline-text: #565e64;
+
+  --bs-primary-text-emphasis: #3730a3;
+  --bs-primary-bg-subtle: rgba(var(--forge-brand-rgb), 0.12);
+  --bs-primary-border-subtle: rgba(var(--forge-brand-rgb), 0.35);
+
+  --bs-link-color: #4f46e5;
+  --bs-link-color-rgb: 79, 70, 229;
+  --bs-link-hover-color: #3730a3;
+  --bs-link-hover-color-rgb: 55, 48, 163;
+
+  --bs-body-bg: #f4f5fb;
+  --bs-body-bg-rgb: 244, 245, 251;
+  --bs-tertiary-bg: #ffffff;
+  --bs-tertiary-bg-rgb: 255, 255, 255;
+  --bs-border-color: #dfe3ee;
+  --bs-border-color-translucent: rgba(15, 23, 42, 0.10);
+}
+
+body {
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgba(var(--forge-brand-rgb), var(--forge-glow)), transparent 70%),
+    radial-gradient(50rem 30rem at 100% 0%, rgba(34, 211, 238, calc(var(--forge-glow) / 2)), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--forge-brand);
+  --bs-btn-border-color: var(--forge-brand);
+  --bs-btn-hover-bg: #4338ca;
+  --bs-btn-hover-border-color: #4338ca;
+  --bs-btn-active-bg: #3730a3;
+  --bs-btn-active-border-color: #3730a3;
+  --bs-btn-disabled-bg: var(--forge-brand);
+  --bs-btn-disabled-border-color: var(--forge-brand);
+  --bs-btn-focus-shadow-rgb: var(--forge-brand-rgb);
+}
+
+/* Bootstrap's default secondary gray falls below 4.5:1 on these backgrounds. */
+.btn-outline-secondary {
+  --bs-btn-color: var(--forge-outline-text);
+  --bs-btn-border-color: var(--forge-input-border);
+}
+
+/* Form control boundaries need 3:1 against the page (WCAG 1.4.11). */
+.form-control,
+.input-group-text {
+  border-color: var(--forge-input-border);
+}

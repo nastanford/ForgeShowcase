@@ -42,4 +42,12 @@ component {
 
   }
 
+  // Appends the file's modified time, so browsers refetch CSS/JS whenever it changes.
+  private string function assetUrl(required string path)
+  {
+    var info = getFileInfo(expandPath(arguments.path));
+
+    return arguments.path & "?v=" & dateTimeFormat(info.lastModified, "yyyymmddHHnnss");
+  }
+
 }

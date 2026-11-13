@@ -1,8 +1,14 @@
 <cfscript>
   taskRepository = new models.TaskRepository(datasource = "forgetask");
+  dashboardService = new models.DashboardService();
+  inventoryService = new models.InventoryService();
   frontController = new forgecf.FrontController(
     controllerPath = "controllers",
-    services = { taskRepository = taskRepository }
+    services = {
+      taskRepository = taskRepository,
+      dashboardService = dashboardService,
+      inventoryService = inventoryService
+    }
   );
   
   response = frontController.handle(
