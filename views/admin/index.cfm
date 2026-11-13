@@ -10,23 +10,7 @@
 <cfoutput>
 <div class="py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-shield-lock me-1"></i>Admin Pattern
-        </span>
-        <h1 class="display-5 fw-bold mb-1">Administration</h1>
-        <p class="text-body-secondary mb-0">
-          User management, role assignments, permissions, and system settings.
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(title = "Administration", description = "User management, role assignments, permissions, and system settings.", eyebrow = "Admin Pattern", eyebrowIcon = "shield-lock")#
 
   <section class="row g-4 mb-4" aria-label="User summary">
     <cfloop array="#kpis#" item="kpi">
@@ -209,7 +193,7 @@
         </cfif>
 
         <form method="post" action="/index.cfm/admin/settings" novalidate data-forge-validate>
-          <input type="hidden" name="csrfToken" value="#encodeForHTMLAttribute(csrfToken)#">
+          #csrfField()#
           <cfinclude template="/views/partials/error-summary.cfm">
 
           <div class="row g-4 mb-4">

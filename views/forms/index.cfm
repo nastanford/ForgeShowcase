@@ -1,29 +1,13 @@
 <cfoutput>
 <div class="py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-ui-checks me-1"></i>Input Pattern
-        </span>
-        <h1 class="display-5 fw-bold mb-1">New Software Request</h1>
-        <p class="text-body-secondary mb-0">
-          Labeled fields, hints, live validation, and a server-side check that lists every problem.
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(title = "New Software Request", description = "Labeled fields, hints, live validation, and a server-side check that lists every problem.", eyebrow = "Input Pattern", eyebrowIcon = "ui-checks")#
 
   <div class="row g-4">
 
     <div class="col-lg-8">
       <form method="post" action="/index.cfm/forms/submit" novalidate data-forge-validate>
-        <input type="hidden" name="csrfToken" value="#encodeForHTMLAttribute(csrfToken)#">
+        #csrfField()#
 
         <cfinclude template="/views/partials/error-summary.cfm">
 

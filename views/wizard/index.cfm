@@ -1,23 +1,7 @@
 <cfoutput>
 <div class="py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-signpost-split me-1"></i>Workflow Pattern
-        </span>
-        <h1 class="display-5 fw-bold mb-1">Onboard an Application</h1>
-        <p class="text-body-secondary mb-0">
-          A guided, multi-step workflow with progress tracking, per-step validation, and a final review.
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(title = "Onboard an Application", description = "A guided, multi-step workflow with progress tracking, per-step validation, and a final review.", eyebrow = "Workflow Pattern", eyebrowIcon = "signpost-split")#
 
   <div class="row justify-content-center">
     <div class="col-xl-10">
@@ -49,7 +33,7 @@
       </nav>
 
       <form method="post" action="/index.cfm/wizard/submit" novalidate data-forge-validate data-wizard data-start-step="#startStep#">
-        <input type="hidden" name="csrfToken" value="#encodeForHTMLAttribute(csrfToken)#">
+        #csrfField()#
 
         <cfinclude template="/views/partials/error-summary.cfm">
 

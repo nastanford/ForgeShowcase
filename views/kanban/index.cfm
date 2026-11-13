@@ -5,23 +5,7 @@
 <cfoutput>
 <div class="py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-kanban me-1"></i>Workflow Pattern
-        </span>
-        <h1 class="display-5 fw-bold mb-1">Kanban Board</h1>
-        <p class="text-body-secondary mb-0">
-          Drag cards between status lanes, or use each card's move buttons from the keyboard.
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(title = "Kanban Board", description = "Drag cards between status lanes, or use each card's move buttons from the keyboard.", eyebrow = "Workflow Pattern", eyebrowIcon = "kanban")#
 
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
     <p class="text-body-secondary mb-0">

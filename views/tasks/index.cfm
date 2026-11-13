@@ -25,9 +25,11 @@
 
             <form
               method="post"
-              action="/index.cfm/tasks/delete/#task.id#"
+              action="/index.cfm/tasks/#task.id#"
               class="mb-0"
             >
+              #csrfField()#
+              <input type="hidden" name="_method" value="DELETE">
               <button
                 type="submit"
                 class="btn btn-sm btn-danger"

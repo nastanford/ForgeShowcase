@@ -20,23 +20,7 @@
 <cfoutput>
 <div class="py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-bell me-1"></i>Feedback Pattern
-        </span>
-        <h1 class="display-5 fw-bold mb-1">States and Alerts</h1>
-        <p class="text-body-secondary mb-0">
-          Empty states, loading indicators, notifications, validation, and errors. Every interactive example works.
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(title = "States and Alerts", description = "Empty states, loading indicators, notifications, validation, and errors. Every interactive example works.", eyebrow = "Feedback Pattern", eyebrowIcon = "bell")#
 
   <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="On this page">
     <cfloop array="#sections#" item="section">

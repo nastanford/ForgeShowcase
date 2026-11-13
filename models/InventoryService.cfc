@@ -111,10 +111,10 @@ component
     var wanted = arguments.vendor;
     var excluded = arguments.excludeId;
 
-    return arrayFilter(variables.applications, function (item)
+    return duplicate(arrayFilter(variables.applications, function (item)
     {
       return item.vendor == wanted && item.id != excluded;
-    });
+    }));
   }
 
   // The records before and after the given one in id order; either is empty at the ends.
@@ -129,12 +129,12 @@ component
       {
         if (i > 1)
         {
-          neighbors.previous = variables.applications[i - 1];
+          neighbors.previous = duplicate(variables.applications[i - 1]);
         }
 
         if (i < count)
         {
-          neighbors.next = variables.applications[i + 1];
+          neighbors.next = duplicate(variables.applications[i + 1]);
         }
       }
     }

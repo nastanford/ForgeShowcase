@@ -24,23 +24,7 @@
 <cfoutput>
 <div class="py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-table me-1"></i>Data Pattern
-        </span>
-        <h1 class="display-5 fw-bold mb-1">Data Grid</h1>
-        <p class="text-body-secondary mb-0">
-          Search, filtering, sorting, and pagination. The state lives in the URL, so every view can be shared or bookmarked.
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(title = "Data Grid", description = "Search, filtering, sorting, and pagination. The state lives in the URL, so every view can be shared or bookmarked.", eyebrow = "Data Pattern", eyebrowIcon = "table")#
 
   <section class="card forge-card forge-card-static mb-4" aria-labelledby="inventory-heading">
 

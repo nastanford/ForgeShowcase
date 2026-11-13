@@ -1,20 +1,14 @@
-component
+component extends="forgecf.Controller"
 {
 
-  variables.CSRF_KEY = "admin-settings";
+  property name="adminService" inject="true";
+  property name="formValidator" inject="true";
+
   variables.BASE_PATH = "/index.cfm/admin";
 
-  function init(required struct services)
+  function index(required req)
   {
-    variables.adminService = arguments.services.adminService;
-    variables.validator = arguments.services.formValidator;
-    variables.flash = arguments.services.flashService;
-    return this;
-  }
-
-  function index()
-  {
-    var saved = variables.flash.pop("settingsSaved", false);
+    var saved = arguments.req.flash("settingsSaved", false);
 
     return renderPage(
       values = variables.adminService.getSettings(),
@@ -23,25 +17,11 @@ component
     );
   }
 
-  // The showcase has no sign-in, so no role check happens here. A real app must confirm
-  // the current user holds "Change system settings" before saving.
-  function settings()
+  // CSRF is checked by middleware. The showcase has no sign-in, so no role check happens here;
+  // a real app would add an authorization middleware that requires "Change system settings".
+  function settings(required req)
   {
-    if (cgi.request_method != "POST")
-    {
-      return { redirectTo = variables.BASE_PATH };
-    }
-
-    if (!structKeyExists(arguments, "csrfToken") || !csrfVerifyToken(arguments.csrfToken, variables.CSRF_KEY))
-    {
-      return renderPage(
-        values = variables.adminService.getSettings(),
-        errorList = [{ name = "", label = "", message = "Your session expired. Please save your changes again." }],
-        startTab = "settings"
-      );
-    }
-
-    var result = variables.validator.validate(variables.adminService.getSettingsFields(), arguments);
+    var result = variables.formValidator.validate(variables.adminService.getSettingsFields(), arguments.req.all());
 
     if (!result.valid)
     {
@@ -49,9 +29,8 @@ component
     }
 
     variables.adminService.saveSettings(result.values);
-    variables.flash.set("settingsSaved", true);
 
-    return { redirectTo = variables.BASE_PATH };
+    return redirect(variables.BASE_PATH, { settingsSaved = true });
   }
 
   private function renderPage(
@@ -70,11 +49,10 @@ component
       errors = arguments.errors,
       errorList = arguments.errorList,
       startTab = arguments.startTab,
-      saved = arguments.saved,
-      csrfToken = csrfGenerateToken(variables.CSRF_KEY)
+      saved = arguments.saved
     });
 
-    return new forgecf.Layout().renderView(title = "Administration", view = "admin/index", data = data);
+    return view("admin/index", data, "Administration", arrayLen(arguments.errorList) ? 422 : 200);
   }
 
 }

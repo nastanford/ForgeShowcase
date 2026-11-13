@@ -1,19 +1,11 @@
-component
+component extends="forgecf.Controller"
 {
 
-  function init(required struct services)
-  {
-    variables.kanbanService = arguments.services.kanbanService;
-    return this;
-  }
+  property name="kanbanService" inject="true";
 
-  function index()
+  function index(required req)
   {
-    return new forgecf.Layout().renderView(
-      title = "Kanban Board",
-      view = "kanban/index",
-      data = variables.kanbanService.getBoard()
-    );
+    return view("kanban/index", variables.kanbanService.getBoard(), "Kanban Board");
   }
 
 }

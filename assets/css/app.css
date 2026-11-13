@@ -535,3 +535,14 @@ main:focus {
     animation: none;
   }
 }
+
+/* Error pages */
+.error-panel {
+  max-width: 40rem;
+}
+
+.error-detail {
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color-translucent);
+  white-space: pre-wrap;
+}

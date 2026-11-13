@@ -3,8 +3,10 @@
 
   <form
     method="post"
-    action="/index.cfm/tasks/update/#task.id#"
+    action="/index.cfm/tasks/#task.id#"
   >
+    #csrfField()#
+    <input type="hidden" name="_method" value="PUT">
     <div class="mb-3">
       <label
         for="title"

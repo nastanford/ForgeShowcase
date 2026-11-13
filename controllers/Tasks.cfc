@@ -1,80 +1,49 @@
-component extends="forgecf.ForgeCF" {
+component extends="forgecf.Controller"
+{
 
-  function init(required struct services) {
-    variables.taskRepository = arguments.services.taskRepository;
-    return this;
+  property name="taskRepository" inject="true";
+
+  variables.BASE_PATH = "/index.cfm/tasks";
+
+  function index(required req)
+  {
+    return view("tasks/index", { tasks = variables.taskRepository.findAll() }, "Tasks");
   }
 
-  function index() {
-
-    var tasks = variables.taskRepository.findAll();
-
-    return renderView(
-      title = "Tasks",
-      viewPath = "views.tasks.index",
-      data = {
-        tasks = tasks
-      }
-    );
-  }
-  
-  function create() {
-
-    return renderView(
-      title = "Create Task",
-      viewPath = "views.tasks.create"
-    );
-  }
- 
-  function show(required numeric id) {
-    return renderView(
-      title = "View Task",
-      viewPath = "views.tasks.show",
-      data = {
-        id = arguments.id
-      }
-    );  
+  function create(required req)
+  {
+    return view("tasks/create", {}, "Create Task");
   }
 
-  function edit(required numeric id) {
-    var task = variables.taskRepository.findById(arguments.id);
+  function store(required req)
+  {
+    variables.taskRepository.add(title = arguments.req.input("title"));
 
-    return renderView(
-      title = "Edit Task",
-      viewPath = "views.tasks.edit",
-      data = {
-        task = task
-      }
-    );
+    return redirect(variables.BASE_PATH);
   }
 
-  function save(required string title) {
-    variables.taskRepository.add(
-      title = arguments.title
-    );
-    
-    return {
-      redirectTo = "/index.cfm/tasks"
-    };
+  function show(required req)
+  {
+    return view("tasks/show", { id = arguments.req.get("id") }, "View Task");
   }
 
-  function delete(required numeric id) {
-    variables.taskRepository.delete(arguments.id);
-
-    return {
-      redirectTo = "/index.cfm/tasks"
-    };
+  function edit(required req)
+  {
+    return view("tasks/edit", { task = variables.taskRepository.findById(arguments.req.get("id")) }, "Edit Task");
   }
 
-  function update(required numeric id,required string title) {
-    variables.taskRepository.update(
-      id = arguments.id,
-      title = arguments.title
-    );
+  function update(required req)
+  {
+    variables.taskRepository.update(id = arguments.req.get("id"), title = arguments.req.input("title"));
 
-    return {
-      redirectTo = "/index.cfm/tasks"
-    };
+    return redirect(variables.BASE_PATH);
+  }
+
+  function destroy(required req)
+  {
+    variables.taskRepository.delete(arguments.req.get("id"));
+
+    return redirect(variables.BASE_PATH);
   }
 
 }

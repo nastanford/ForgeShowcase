@@ -1,46 +1,34 @@
-component
+component extends="forgecf.Controller"
 {
+
+  property name="inventoryService" inject="true";
 
   variables.BASE_PATH = "/index.cfm/datagrid";
   variables.DEFAULTS = { q = "", status = "", sort = "name", dir = "asc", page = 1 };
 
-  function init(required struct services)
+  function index(required req)
   {
-    variables.inventoryService = arguments.services.inventoryService;
-    return this;
+    var grid = variables.inventoryService.search(argumentCollection = getCriteria(arguments.req));
+
+    return view("datagrid/index", {
+      grid = grid,
+      link = buildLinker(grid),
+      vendors = variables.inventoryService.getTopVendors()
+    }, "Data Grid");
   }
 
-  function index()
+  // Grid state lives in the query string. The service validates and clamps every value;
+  // this only guards the numeric page.
+  private struct function getCriteria(required req)
   {
-    var grid = variables.inventoryService.search(argumentCollection = getCriteria());
-
-    return new forgecf.Layout().renderView(
-      title = "Data Grid",
-      view = "datagrid/index",
-      data = {
-        grid = grid,
-        link = buildLinker(grid),
-        vendors = variables.inventoryService.getTopVendors()
-      }
-    );
-  }
-
-  // The router only forwards form data, so grid state (kept in the URL) is read here.
-  // The service validates and clamps every value; this only guards the numeric page.
-  private struct function getCriteria()
-  {
-    param name="url.q" default="";
-    param name="url.status" default="";
-    param name="url.sort" default="name";
-    param name="url.dir" default="asc";
-    param name="url.page" default="1";
+    var page = arguments.req.get("page", "1");
 
     return {
-      q = url.q,
-      status = url.status,
-      sort = url.sort,
-      dir = url.dir,
-      page = reFind("^\d{1,6}$", url.page) ? int(url.page) : 1
+      q = arguments.req.get("q", ""),
+      status = arguments.req.get("status", ""),
+      sort = arguments.req.get("sort", "name"),
+      dir = arguments.req.get("dir", "asc"),
+      page = reFind("^\d{1,6}$", page) ? int(page) : 1
     };
   }
 

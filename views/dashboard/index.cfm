@@ -1,24 +1,12 @@
 <cfoutput>
 <div class="dashboard py-4">
 
-  <header class="forge-hero rounded-4 p-4 p-lg-5 mb-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="badge rounded-pill text-bg-primary mb-2">
-          <i aria-hidden="true" class="bi bi-lightning-charge-fill me-1"></i>Live Overview
-        </span>
-        <h1 class="display-5 fw-bold mb-1">Executive Dashboard</h1>
-        <p class="text-body-secondary mb-0">
-          KPI cards, metrics, and activity feeds &middot;
-          Updated #dateFormat(now(), "mmm d, yyyy")# at #timeFormat(now(), "h:mm tt")#
-        </p>
-      </div>
-
-      <a href="/index.cfm" class="btn btn-outline-secondary">
-        <i aria-hidden="true" class="bi bi-arrow-left me-1"></i>Back to Showcase
-      </a>
-    </div>
-  </header>
+  #ui.pageHeader(
+    title = "Executive Dashboard",
+    description = "KPI cards, metrics, and activity feeds " & chr(183) & " Updated " & dateFormat(now(), "mmm d, yyyy") & " at " & timeFormat(now(), "h:mm tt"),
+    eyebrow = "Live Overview",
+    eyebrowIcon = "lightning-charge-fill"
+  )#
 
   <section class="row g-4 mb-4" aria-label="Key metrics">
     <cfloop array="#kpis#" item="kpi">

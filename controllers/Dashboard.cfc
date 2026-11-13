@@ -1,19 +1,11 @@
-component
+component extends="forgecf.Controller"
 {
 
-  function init(required struct services)
-  {
-    variables.dashboardService = arguments.services.dashboardService;
-    return this;
-  }
+  property name="dashboardService" inject="true";
 
-  function index()
+  function index(required req)
   {
-    return new forgecf.Layout().renderView(
-      title = "Executive Dashboard",
-      view = "dashboard/index",
-      data = variables.dashboardService.getSummary()
-    );
+    return view("dashboard/index", variables.dashboardService.getSummary(), "Executive Dashboard");
   }
 
 }

@@ -1,34 +1,26 @@
-component
+component extends="forgecf.Controller"
 {
+
+  property name="recordDetailService" inject="true";
 
   // The showcase card links to /detail, so open this record first.
   variables.FEATURED_ID = 1;
 
-  function init(required struct services)
+  function index(required req)
   {
-    variables.recordDetailService = arguments.services.recordDetailService;
-    return this;
+    return redirect("/index.cfm/detail/" & variables.FEATURED_ID);
   }
 
-  function index()
+  function show(required req)
   {
-    return { redirectTo = "/index.cfm/detail/" & variables.FEATURED_ID };
-  }
-
-  function show(required numeric id)
-  {
-    var detail = variables.recordDetailService.getDetail(arguments.id);
+    var detail = variables.recordDetailService.getDetail(arguments.req.get("id"));
 
     if (structIsEmpty(detail))
     {
-      throw(type = "ForgeCF.NotFound", message = "The requested record was not found.");
+      notFound("The requested record was not found.");
     }
 
-    return new forgecf.Layout().renderView(
-      title = detail.record.name & " | Record Detail",
-      view = "detail/show",
-      data = detail
-    );
+    return view("detail/show", detail, detail.record.name & " | Record Detail");
   }
 
 }

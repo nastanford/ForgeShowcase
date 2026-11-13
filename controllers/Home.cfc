@@ -1,15 +1,9 @@
-component
+component extends="forgecf.Controller"
 {
 
-  function index()
+  function index(required req)
   {
-    return new forgecf.Layout().renderView(
-      title = "ForgeShowcase",
-      view = "home/index",
-      data = {
-        patterns = getPatterns()
-      }
-    );
+    return view("home/index", { patterns = getPatterns() }, "ForgeShowcase");
   }
 
   private array function getPatterns()
